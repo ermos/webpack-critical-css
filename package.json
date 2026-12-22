@@ -4,8 +4,7 @@
   "description": "A Webpack 5 boilerplate with manual critical css implementation",
   "scripts": {
     "compile:dev": "webpack --config webpack.config.js --mode=development",
-    "compile:prod": "webpack --config webpack.config.js --mode=production",
-    "serve:dev": "webpack-dev-server --mode=development"
+    "compile:prod": "webpack --config webpack.config.js --mode=production"
   },
   "repository": {
     "type": "git",
@@ -19,14 +18,18 @@
   },
   "homepage": "https://github.com/ermos/webpack-manual-critical-css#readme",
   "devDependencies": {
-    "critical-css-webpack-plugin": "^3.0.0",
-    "css-loader": "^6.6.0",
-    "mini-css-extract-plugin": "^2.5.3",
-    "node-sass": "^7.0.1",
-    "sass-loader": "^12.6.0",
-    "webpack": "^5.69.1",
-    "webpack-cli": "^4.9.2",
-    "webpack-remove-empty-scripts": "^0.7.3"
+    "css-loader": "^7.1.5",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass-loader": "^17.1.1",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-remove-empty-scripts": "^1.1.1",
+    "critical": "^8.0.0",
+    "sass": "^1.109.0"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "overrides": {
+    "css-what": "^8.1.0",
+    "parse5": "^8.1.1"
+  }
 }
