@@ -2,7 +2,7 @@ const path = require('path')
 const fs = require('fs')
 const MiniCssExtractPlugin = require("mini-css-extract-plugin")
 const RemoveEmptyScriptsPlugin = require("webpack-remove-empty-scripts")
-const CriticalCssPlugin = require('critical-css-webpack-plugin')
+const CriticalCssPlugin = require('./critical-css-plugin')
 
 module.exports = () => {
     const critical = []
@@ -11,11 +11,9 @@ module.exports = () => {
     fs.readdirSync(path.join(__dirname, 'src')).forEach(file => {
         if (/.html$/.test(file)) {
             critical.push(new CriticalCssPlugin({
-                base: path.resolve(__dirname, 'src'),
-                src: file,
+                src: path.resolve(__dirname, 'src', file),
                 target: path.resolve(__dirname, 'dist', file),
-                inline: true,
-                extract: true,
+                css: [path.resolve(__dirname, 'dist/css/main.css')],
                 width: 375,
                 height: 565
             }))
